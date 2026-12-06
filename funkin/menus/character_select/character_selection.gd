@@ -201,7 +201,7 @@ func confirm(pos: Vector2i = selected):
 	
 	if character != null:
 		can_press = false
-		GameManager.current_character = character
+		Preload.current_character = character
 		$Audio/Confirm.play()
 		
 		var tween = create_tween()

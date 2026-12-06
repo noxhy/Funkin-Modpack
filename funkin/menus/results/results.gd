@@ -13,7 +13,7 @@ func _ready() -> void:
 	Global.set_window_title("Results Screen")
 	rank = NoahStats.get_rank_from_stats(GameManager.playlist_stats)
 	
-	var character: PlayableCharacter = Preload.character_data[GameManager.current_character]
+	var character: PlayableCharacter = Preload.character_data[Preload.current_character]
 	if rank == "loss":
 		$Audio/Intro.stream = load(character.get(&"loss_intro"))
 	else:
@@ -126,7 +126,7 @@ func clear_tally():
 	$AnimationPlayer.play()
 	scrolling_text = rank.to_upper()
 	
-	var scene = load(Preload.character_data[GameManager.current_character]["result_nodes"][rank])
+	var scene = load(Preload.character_data[Preload.current_character]["result_nodes"][rank])
 	var instance = scene.instantiate()
 	
 	instance.position = Vector2(380, 360)

@@ -6,7 +6,7 @@ var current_death_scene = null
 
 func _ready() -> void:
 	super()
-	Signals.connect(&"play_song_finished", self.finished)
+	Signals.connect(&"song_finished", self.finished)
 
 func _process(delta: float) -> void:
 	super(delta)

@@ -22,8 +22,8 @@ var pixel: bool = false :
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Signals.play_health_changed.connect(on_health_change)
-	Signals.play_conductor_beat_hit.connect(on_beat)
+	Signals.health_changed.connect(on_health_change)
+	Signals.conductor_beat_hit.connect(on_beat)
 
 	if is_inside_tree():
 		var ps: PlayState = get_tree().get_first_node_in_group(&"playstate")

@@ -24,8 +24,8 @@ var dj: AtlasSprite
 func _ready() -> void:
 	difficulty = difficulties[0]
 	$"Difficulty Selector".difficulties = difficulties
-	album = Preload.character_data[GameManager.current_character].album
-	var background: Texture = Preload.character_data[GameManager.current_character].background
+	album = Preload.character_data[Preload.current_character].album
+	var background: Texture = Preload.character_data[Preload.current_character].background
 	%Background.texture = background
 	%Background.scale.y = 720.0 / background.get_height()
 	%Background.scale.x = %Background.scale.y
@@ -41,7 +41,7 @@ func _ready() -> void:
 	
 	Global.set_window_title("Freeplay Menu")
 	
-	var dj_scene = load(Preload.character_data[GameManager.current_character].dj)
+	var dj_scene = load(Preload.character_data[Preload.current_character].dj)
 	
 	dj = dj_scene.instantiate()
 	

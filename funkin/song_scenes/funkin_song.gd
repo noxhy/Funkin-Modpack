@@ -11,9 +11,6 @@ func _ready() -> void:
 	current_death_scene = death_scene.instantiate()
 	Signals.connect(&"song_finished", self.finished)
 
-func _process(delta: float) -> void:
-	super(delta)
-
 
 func note_hit(note: Note, lane: int, hit_time: float, strum_manager: StrumManager):
 	get_tree().set_group(get_group_from_manager(strum_manager), "animation_prefix",
@@ -32,4 +29,4 @@ func died():
 
 
 func finished():
-	playstate.basic_event(0, "camera_position", [2])
+	_on_new_event(GameManager.song_position, "camera_position", [2])

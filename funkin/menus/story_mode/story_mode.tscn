@@ -75,7 +75,6 @@ position = Vector2(640, 360)
 
 [node name="Conductor" type="Node" parent="." unique_id=453467877]
 script = ExtResource("2_4mkcq")
-tempo = 102.0
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1158445488]
 layer = 0

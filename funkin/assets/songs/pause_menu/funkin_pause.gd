@@ -8,7 +8,7 @@ var pages: Dictionary[StringName, Array] = {
 }
 
 ## Scene to enter when exiting
-var exit_scene: String = Constants.FREEPLAY_MENU_SCENE
+var exit_scene: String = 'uid://c3lux2ajoe1g6' # default is chart editor
 
 ## The current loaded page from [member pages]
 var cur_page: Array = []
@@ -17,15 +17,11 @@ var cur_page: Array = []
 var cur_selected: int = 0
 
 var option_nodes: Array[Node] = []
-
+var current_credit: int = -1
 var changing_difficulty: bool = false
-
-var current_credit: int = 0
-
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
 	if GameManager.current_song:
 		if GameManager.current_song.difficulties.is_empty():
 			pages.get(&"default").erase(&"Change Difficulty")
@@ -35,27 +31,27 @@ func _ready() -> void:
 	else:
 		pages.get(&"default").erase(&"Change Difficulty")
 	
-		
 	match GameManager.play_mode:
 		GameManager.PLAY_MODE.CHARTING:
 			load_page(&"charting")
 		_:
 			load_page(&"default")
 	
+	%"Song Name".text = GameManager.current_song.title
+	_on_timer_timeout()
+	match GameManager.play_mode:
+		GameManager.PLAY_MODE.PLAYLIST:
+			%"Other Info".text = str(GameManager.week_deaths, " Blue Balls")
+			exit_scene = 'uid://lh8hi5dk1sja'
+		
+		_:
+			%"Other Info".text = str(GameManager.deaths, " Blue Balls")
+			exit_scene = 'uid://gbra80y44814'
+	
 	change_selection(cur_selected)
-	
-	
-	if GameManager.current_song:
-		%"Song Name".text = GameManager.current_song.title
-		%"Other Info".text = str(GameManager.deaths, " Blue balls")
-		display_credits()
-		current_credit += 1
-	
-	$AnimationPlayer.play("intro")
-	
-	
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(delta) -> void:
 	var axis = NoahTools.get_input_axis_just_pressed(&"menu_down", &"menu_up")
 	
 	if axis:
@@ -63,24 +59,24 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed(&"menu_cancel") or Input.is_action_just_pressed(&"menu_accept"):
 		select_option(cur_selected)
 
-
 func load_page(page: String):
 	for node in option_nodes:
 		node.queue_free()
 	
 	option_nodes.clear()
-	
 	cur_page = pages.get(page)
 	
 	for i in cur_page:
 		var menu_option_instance = load("uid://55odtbd2v2ql").instantiate()
 		
-		menu_option_instance.position = Vector2(45, 300)
+		menu_option_instance.position.x = -640 + 45
+		menu_option_instance.position.y = 0
 		menu_option_instance.text = i.to_upper()
 		
-		add_child(menu_option_instance)
+		$UI.add_child(menu_option_instance)
 		menu_option_instance.label.forced_anim_suffix = &" bold"
 		option_nodes.append(menu_option_instance)
+		menu_option_instance.add_to_group(&"options")
 
 ## Changes selection directly to a given key
 func change_selection(i: int):
@@ -94,7 +90,7 @@ func change_selection(i: int):
 	tween.set_parallel(true)
 	for j in option_nodes:
 		tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		var node_position = Vector2(45 + (25 * index), 300 + index * 175)
+		var node_position = Vector2(45 + (25 * index), 360 + index * 175)
 		tween.tween_property(j, "position", node_position, 0.25)
 		j.modulate = Color(0.5, 0.5, 0.5)
 		index += 1
@@ -126,7 +122,7 @@ func select_option(i: int):
 
 func resume() -> void:
 	get_tree().paused = false
-	Signals.play_unpaused.emit()
+	Signals.unpaused.emit()
 	queue_free()
 
 func restart() -> void:
@@ -155,20 +151,11 @@ func change_difficulty(difficulty: String):
 
 
 func _on_timer_timeout() -> void:
-	if not GameManager.current_song:
-		return
-	var time: float = 0.5
-	
-	var tween = create_tween()
-	tween.tween_property(%Credits, "modulate", Color.TRANSPARENT, time)
-	tween.tween_property(%Credits, "modulate", Color.WHITE, 1).set_delay(time)
-	
-	await get_tree().create_timer(time).timeout
-	
-	display_credits()
 	current_credit += 1
-
-func display_credits():
+	var tween: Tween = create_tween()
+	tween.tween_property(%Credits, "self_modulate:a", 0.0, 0.5)
+	tween.tween_property(%Credits, "self_modulate:a", 1.0, 0.5).set_delay(0.5)
+	await get_tree().create_timer(0.5).timeout
 	if current_credit % 2 == 0:
 		%Credits.text = str("Artist: ", GameManager.current_song.artist)
 	else:

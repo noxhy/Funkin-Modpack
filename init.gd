@@ -7,7 +7,7 @@ func _init() -> void:
 	Preload.character_data["boyfriend"] = load("uid://bkhhp2v4u756o")
 	Preload.character_data["pico"] = load("uid://dskdxvwa3xf5t")
 	
-	GameManager.current_character = "boyfriend"
+	Preload.current_character = "boyfriend"
 	
 	SoundManager.music.stream = load("uid://du4qr2rxqjkw")
 	SoundManager.accept.stream = load("uid://guk2nlj2xwt7")

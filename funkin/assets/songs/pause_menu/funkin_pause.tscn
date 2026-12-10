@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://l8gwfipcfkne"]
 
-[ext_resource type="Script" uid="uid://cd4stst0xchfh" path="res://Funkin-Modpack/funkin/assets/songs/pause_menu/funkin_pause.gd" id="1_x6f6k"]
+[ext_resource type="Script" uid="uid://dk2hwc3g5el21" path="res://Funkin-Modpack/funkin/assets/songs/pause_menu/funkin_pause.gd" id="1_x6f6k"]
 [ext_resource type="AudioStream" uid="uid://clklult1rkiyx" path="res://Funkin-Modpack/funkin/assets/songs/pause_menu/breakfast.ogg" id="2_7n3tq"]
 [ext_resource type="FontFile" uid="uid://bo022dgqs5iv6" path="res://Funkin-Modpack/funkin/assets/fonts/vcr.ttf" id="3_x6f6k"]
 [ext_resource type="Shader" uid="uid://bjlt3yq805r3t" path="res://Funkin-Modpack/funkin/assets/shaders/blur.gdshader" id="5_3keax"]
@@ -10,14 +10,50 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer:position")
-tracks/0/interp = 1
+tracks/0/path = NodePath("UI/MarginContainer/VBoxContainer/Song Name:offset_transform_position:y")
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1280, 0)]
+"values": [-5.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/MarginContainer/VBoxContainer/Song Name:modulate:a")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UI/MarginContainer/VBoxContainer/Other Info:offset_transform_position:y")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.5),
+"update": 0,
+"values": [-5.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UI/MarginContainer/VBoxContainer/Other Info:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.5),
+"update": 1,
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_2eyce"]
@@ -26,14 +62,74 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer:position")
-tracks/0/interp = 1
+tracks/0/path = NodePath("UI/MarginContainer/VBoxContainer/Song Name:offset_transform_position:y")
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(-2, -2),
+"transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
-"values": [Vector2(1280, 0), Vector2(0, 0)]
+"values": [-5.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/MarginContainer/VBoxContainer/Song Name:modulate:a")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UI/MarginContainer/VBoxContainer/Credits:offset_transform_position:y")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2, 0.7),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [-5.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UI/MarginContainer/VBoxContainer/Credits:modulate:a")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.2, 0.7),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("UI/MarginContainer/VBoxContainer/Other Info:offset_transform_position:y")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.4, 0.9),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [-5.0, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("UI/MarginContainer/VBoxContainer/Other Info:modulate:a")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.4, 0.9),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, 1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lkqyl"]
@@ -60,68 +156,85 @@ shader_parameter/blur_amount = 1.2
 shader_parameter/mix_amount = 0.336
 shader_parameter/color_over = Color(0, 0, 0, 1)
 
-[node name="Pause Menu" type="CanvasLayer" unique_id=1401139180]
+[node name="Pause Menu" type="Node2D" unique_id=1934046313]
 process_mode = 2
-layer = 127
 script = ExtResource("1_x6f6k")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1371080715]
 libraries/ = SubResource("AnimationLibrary_lkqyl")
+autoplay = &"intro"
 
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1369104135]
+[node name="Audio" type="Node" parent="." unique_id=928257346]
+
+[node name="Music" type="AudioStreamPlayer" parent="Audio" unique_id=1369104135]
 stream = ExtResource("2_7n3tq")
 autoplay = true
 bus = &"Music"
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=558405944]
-anchors_preset = 10
+[node name="UI" type="CanvasLayer" parent="." unique_id=1607654350]
+layer = 127
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=1666148563]
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = 1280.0
-offset_right = 1280.0005
-offset_bottom = 133.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1730473513]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MarginContainer" unique_id=796582176]
 layout_mode = 2
+theme_override_constants/separation = 12
 
-[node name="Song Name" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1168789736]
+[node name="Song Name" type="Label" parent="UI/MarginContainer/VBoxContainer" unique_id=1168789736]
 unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
 z_index = 1
 custom_minimum_size = Vector2(432, 0)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -5)
 layout_direction = 2
 text = "SONG NAME"
 label_settings = SubResource("LabelSettings_0uk4b")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Credits" type="Label" parent="MarginContainer/VBoxContainer" unique_id=783180668]
+[node name="Credits" type="Label" parent="UI/MarginContainer/VBoxContainer" unique_id=783180668]
 unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
 z_index = 1
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -5)
 layout_direction = 2
 text = "SONG CREDITS"
 label_settings = SubResource("LabelSettings_k3dth")
 horizontal_alignment = 2
 
-[node name="Other Info" type="Label" parent="MarginContainer/VBoxContainer" unique_id=157683897]
+[node name="Other Info" type="Label" parent="UI/MarginContainer/VBoxContainer" unique_id=157683897]
 unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
 z_index = 1
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -5)
 layout_direction = 2
 text = "DEATHS"
 label_settings = SubResource("LabelSettings_k3dth")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=735001670]
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=735001670]
 material = SubResource("ShaderMaterial_q4ixn")
-offset_right = 1280.0
-offset_bottom = 720.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Timer" type="Timer" parent="." unique_id=647206337]
 wait_time = 8.0

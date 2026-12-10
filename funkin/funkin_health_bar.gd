@@ -4,48 +4,35 @@ extends TextureProgressBar
 @onready var player_icon = $Icons/Player
 @onready var enemy_icon = $Icons/Enemy
 
-## Whether the bar should be smooth
-var smooth: bool = true
-
-## Used when smooth is true
-var smooth_speed: float = 25.0
-
-var intended_value: float = 0
-
-var pixel: bool = false :
+var pixel: bool = false:
 	set(v):
-		var filter = TEXTURE_FILTER_NEAREST if v else TEXTURE_FILTER_PARENT_NODE
+		if v:
+			player_icon.texture_filter = TEXTURE_FILTER_NEAREST
+			enemy_icon.texture_filter = TEXTURE_FILTER_NEAREST
+		else:
+			player_icon.texture_filter = TEXTURE_FILTER_PARENT_NODE
+			enemy_icon.texture_filter = TEXTURE_FILTER_PARENT_NODE
 		
-		player_icon.texture_filter = filter
-		enemy_icon.texture_filter = filter
 		pixel = v
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Signals.play_health_changed.connect(on_health_change)
-	Signals.play_conductor_beat_hit.connect(on_beat)
+	Signals.conductor_beat_hit.connect(on_beat)
+	Signals.health_changed.connect(health_changed)
+	Signals.stats_changed.connect(stats_changed)
 
-	if is_inside_tree():
-		var ps: PlayState = get_tree().get_first_node_in_group(&"playstate")
-		if ps:
-			min_value = ps.health_min
-			max_value = ps.health_max
-			value = ps.health
+func stats_changed(stats: NoahStats) -> void:
+	%Performance.text = str("Score: %s • Misses: %d" % [NoahTools.format_number(stats.score_as_int), stats.misses])
+
+func health_changed(v: float, delta: float):
+	value = v
+	var display_x: float = (value / max_value) * size.x
+	display_x = size.x - display_x
 	
-	intended_value = value
-	
-	if SettingsManager.data.downscroll:
-		position.y *= -1
-
-func on_health_change(v: float, d: float):
-	if smooth:
-		intended_value = v
-	else:
-		value = v
-
+	icon_manager.position = Vector2(display_x, 10)
 	var conditions = [
-		[v >= max_value * 0.8, "winning", "losing"],
-		[v <= max_value * 0.2, "losing", "winning"],
+		[v >= 80, "winning", "losing"],
+		[v <= 20, "losing", "winning"],
 		[true, "default", "default"]
 	]
 	
@@ -61,21 +48,12 @@ func on_health_change(v: float, d: float):
 			
 			break
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if smooth:
-		value = lerpf(value, intended_value, 1.0 - exp(-delta * smooth_speed))
-
-	var display_x: float = (value / max_value) * size.x
-	display_x = size.x - display_x
-	
-	icon_manager.position = Vector2(display_x, 10)
 
 func on_beat(current_beat: int, measure_relative: int):
 	var time: float = GameManager.conductor.seconds_per_step * 2 / GameManager.conductor.stream_player.pitch_scale
 	
-	NoahTools.bop_tween(player_icon, ^"scale", Vector2(0.8, 0.8), Vector2(0.9, 0.9), time, Tween.TRANS_QUAD)
-	NoahTools.bop_tween(enemy_icon, ^"scale", Vector2(0.8, 0.8), Vector2(0.9, 0.9), time, Tween.TRANS_QUAD)
+	NoahTools.bop_tween(player_icon, "scale", Vector2(0.8, 0.8), Vector2(0.9, 0.9), time, Tween.TRANS_QUAD)
+	NoahTools.bop_tween(enemy_icon, "scale", Vector2(0.8, 0.8), Vector2(0.9, 0.9), time, Tween.TRANS_QUAD)
 
 
 func set_player_icons(icons: SpriteFrames):

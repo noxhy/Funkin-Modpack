@@ -11,7 +11,6 @@
 
 [node name="SongScene2d" unique_id=749912918 instance=ExtResource("1_q25ni")]
 script = ExtResource("2_y8vv8")
-death_scene = null
 
 [node name="PlayState" parent="." index="0" unique_id=151161563]
 ui_skin = ExtResource("3_2gfrm")
@@ -21,46 +20,47 @@ position = Vector2(679, 367)
 
 [node name="Stage" parent="." index="3" unique_id=283171423 instance=ExtResource("3_bowks")]
 unique_name_in_owner = true
+scale = Vector2(0.9, 0.9)
 
-[node name="Position 1" type="Marker2D" parent="." index="4" unique_id=701276714 groups=["camera_positions"]]
-unique_name_in_owner = true
-position = Vector2(960, 320)
-gizmo_extents = 18.3
-
-[node name="Position 2" type="Marker2D" parent="." index="5" unique_id=2124302557 groups=["camera_positions"]]
-unique_name_in_owner = true
-position = Vector2(640, 296)
-gizmo_extents = 26.5
-
-[node name="Position 3" type="Marker2D" parent="." index="6" unique_id=1927882476 groups=["camera_positions"]]
-unique_name_in_owner = true
-position = Vector2(832, 284)
-gizmo_extents = 26.5
-
-[node name="Rating Marker" type="Marker2D" parent="." index="7" unique_id=424493405]
-unique_name_in_owner = true
-position = Vector2(1024, 192)
-gizmo_extents = 30.0
-
-[node name="Combo Marker" type="Marker2D" parent="." index="8" unique_id=96364663]
-unique_name_in_owner = true
-position = Vector2(1152, 240)
-gizmo_extents = 40.0
-
-[node name="Player" parent="." index="9" unique_id=1588733174 groups=["player"] instance=ExtResource("4_2gfrm")]
+[node name="Player" parent="Stage" index="10" unique_id=1588733174 groups=["player"] instance=ExtResource("4_2gfrm")]
 unique_name_in_owner = true
 position = Vector2(1280, 648)
 
-[node name="Enemy" parent="." index="10" unique_id=239958260 groups=["enemy"] instance=ExtResource("5_m47ek")]
+[node name="Enemy" parent="Stage" index="11" unique_id=239958260 groups=["enemy"] instance=ExtResource("5_m47ek")]
 unique_name_in_owner = true
 position = Vector2(112, 600)
 
-[node name="Metronome" parent="." index="11" unique_id=325555911 instance=ExtResource("6_0qrwo")]
+[node name="Metronome" parent="Stage" index="12" unique_id=325555911 instance=ExtResource("6_0qrwo")]
 unique_name_in_owner = true
 z_index = -2
 position = Vector2(720, 539)
 slope = 0.3
 update_rate = 0.04
 
-[node name="UI" parent="." index="12" unique_id=359206 instance=ExtResource("7_5ete3")]
+[node name="Position 1" type="Marker2D" parent="Stage" index="13" unique_id=701276714 groups=["camera_positions"]]
+unique_name_in_owner = true
+position = Vector2(960, 320)
+gizmo_extents = 18.3
+
+[node name="Position 2" type="Marker2D" parent="Stage" index="14" unique_id=2124302557 groups=["camera_positions"]]
+unique_name_in_owner = true
+position = Vector2(640, 296)
+gizmo_extents = 26.5
+
+[node name="Position 3" type="Marker2D" parent="Stage" index="15" unique_id=1927882476 groups=["camera_positions"]]
+unique_name_in_owner = true
+position = Vector2(832, 284)
+gizmo_extents = 26.5
+
+[node name="Rating Marker" type="Marker2D" parent="Stage" index="16" unique_id=424493405]
+unique_name_in_owner = true
+position = Vector2(1024, 192)
+gizmo_extents = 30.0
+
+[node name="Combo Marker" type="Marker2D" parent="Stage" index="17" unique_id=96364663]
+unique_name_in_owner = true
+position = Vector2(1152, 240)
+gizmo_extents = 40.0
+
+[node name="UI" parent="." index="4" unique_id=359206 instance=ExtResource("7_5ete3")]
 layer = 10

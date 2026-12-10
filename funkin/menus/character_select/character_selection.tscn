@@ -106,7 +106,9 @@ drag_bottom_margin = 0.02
 [node name="Conductor" type="Node" parent="." unique_id=854994965 node_paths=PackedStringArray("stream_player")]
 script = ExtResource("1_xnc8d")
 stream_player = NodePath("../Audio/Music")
-tempo = 90.0
+time_changes = Dictionary[float, Vector3]({
+0.0: Vector3(90, 4, 4)
+})
 metadata/_custom_type_script = "uid://b1blhjns06ilt"
 
 [node name="Audio" type="Node" parent="." unique_id=1074351100]
@@ -162,6 +164,7 @@ position = Vector2(-704, -104)
 script = ExtResource("9_nit2l")
 symbol_libraries = Array[ExtResource("10_db2f0")]([SubResource("Resource_xo6ck")])
 symbol = &"crowd"
+frame = 7
 playing = true
 loop = true
 autoplay = &"crowd"
@@ -176,7 +179,7 @@ position = Vector2(-680, 80)
 script = ExtResource("9_nit2l")
 symbol_libraries = Array[ExtResource("10_db2f0")]([SubResource("Resource_k6q3n")])
 symbol = &"stage full"
-frame = 220
+frame = 33
 playing = true
 loop = true
 autoplay = &"stage full"
@@ -278,7 +281,6 @@ position = Vector2(-688, -664.2)
 script = ExtResource("9_nit2l")
 symbol_libraries = Array[ExtResource("10_db2f0")]([SubResource("Resource_5je43")])
 symbol = &"name bar animated"
-frame = 1
 playing = true
 loop = true
 centered = false

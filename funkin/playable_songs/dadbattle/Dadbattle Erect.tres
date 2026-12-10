@@ -1,27 +1,31 @@
-[gd_resource type="Resource" script_class="FunkySong" format=3 uid="uid://fab6epujbdoa"]
+[gd_resource type="Resource" script_class="Song" format=3 uid="uid://fab6epujbdoa"]
 
+[ext_resource type="Script" uid="uid://watdarflaprc" path="res://noah/resources/song.gd" id="1_6qpuj"]
 [ext_resource type="Script" uid="uid://sdlh2p3y8fwk" path="res://noah/resources/song_difficulty_data.gd" id="1_fqtmp"]
-[ext_resource type="Script" uid="uid://33u0mxahpbex" path="res://Funkin-Modpack/funkin/funky_song.gd" id="2_4cix4"]
 
 [sub_resource type="Resource" id="Resource_xtkua"]
 script = ExtResource("1_fqtmp")
-chart = "res://Funkin-Modpack/funkin/playable_songs/dadbattle/data/dadbattle-chart-erect.json"
+chart = "res://Funkin-Modpack/funkin/playable_songs/dadbattle/DadBattle Erect-chart-erect.tres"
 metadata/_custom_type_script = "uid://sdlh2p3y8fwk"
 
 [sub_resource type="Resource" id="Resource_lyg2s"]
 script = ExtResource("1_fqtmp")
-chart = "res://Funkin-Modpack/funkin/playable_songs/dadbattle/data/dadbattle-chart-erect.json"
+chart = "res://Funkin-Modpack/funkin/playable_songs/dadbattle/DadBattle Erect-chart-nightmare.tres"
 metadata/_custom_type_script = "uid://sdlh2p3y8fwk"
 
 [resource]
-script = ExtResource("2_4cix4")
+script = ExtResource("1_6qpuj")
 vocals = Array[String](["uid://chbcrvaeype4o", "uid://p26vwmnwq3c2"])
 instrumental = "uid://b5sf2ya7vb01c"
+time_changes = Dictionary[float, Vector3]({
+0.0: Vector3(190, 4, 4)
+})
 scene = "uid://blj8dbuorj1h0"
 difficulties = Dictionary[StringName, ExtResource("1_fqtmp")]({
 &"erect": SubResource("Resource_xtkua"),
 &"nightmare": SubResource("Resource_lyg2s")
 })
+events = "res://Funkin-Modpack/funkin/playable_songs/dadbattle/events.tres"
 strumlines = [{
 "audio_track": 0,
 "lane_count": 4,
@@ -33,7 +37,8 @@ strumlines = [{
 "left_lane": 4,
 "name": &"Enemy"
 }]
-title = "DadBattle Erect"
-artist = "Kawai Sprite"
-charter = "Jenny Crowe + fabs + Spazkid"
+title = &"DadBattle Erect"
+artist = &"Kawai Sprite"
+charter = &"Jenny Crowe + fabs + Spazkid"
 metadata/_custom_type_script = "uid://watdarflaprc"
+metadata/icons = "uid://dfkjqte638jkv"

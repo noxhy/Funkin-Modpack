@@ -24,8 +24,8 @@ var dj: AtlasSprite
 func _ready() -> void:
 	difficulty = difficulties[0]
 	$"Difficulty Selector".difficulties = difficulties
-	album = Preload.character_data[GameManager.current_character].album
-	var background: Texture = Preload.character_data[GameManager.current_character].background
+	album = Preload.character_data[Preload.current_character].album
+	var background: Texture = Preload.character_data[Preload.current_character].background
 	%Background.texture = background
 	%Background.scale.y = 720.0 / background.get_height()
 	%Background.scale.x = %Background.scale.y
@@ -41,7 +41,7 @@ func _ready() -> void:
 	
 	Global.set_window_title("Freeplay Menu")
 	
-	var dj_scene = load(Preload.character_data[GameManager.current_character].dj)
+	var dj_scene = load(Preload.character_data[Preload.current_character].dj)
 	
 	dj = dj_scene.instantiate()
 	
@@ -98,10 +98,10 @@ func load_page():
 		var menu_option_instance = MENU_OPTION_NODE.instantiate()
 		
 		menu_option_instance.text = song_file.title
-		var icons = null
-		if "icons" in song_file:
-			icons = load(song_file.icons)
+		var icons: SpriteFrames
+		var path: String = song_file.get_meta(&"icons", "uid://dt82dx1mf15r")
 		
+		icons = load(path)
 		if icons:
 			menu_option_instance.icon = icons.get_frame_texture("default", 0)
 		
@@ -129,7 +129,7 @@ func update(i: int):
 	i = selected_song
 	var index: int = 0
 	
-	$Audio/Music.volume_db = -60
+	$Audio/Music.volume_linear = 0.2
 	if options.size() == 0:
 		return
 	
@@ -137,12 +137,9 @@ func update(i: int):
 	
 	SoundManager.scroll.play()
 	$Audio/Music.stream = load(song_file.instrumental)
-	$Audio/Music.volume_db = -60
 	$Audio/Music.play()
 	%"Highscore Text".play("highscore small instance 1")
-	
 	$"Difficulty Selector".available_difficulties = song_file.difficulties.keys()
-	
 	$Conductor.time_changes = song_file.time_changes
 	
 	var tween = create_tween()
@@ -158,14 +155,9 @@ func update(i: int):
 		else:
 			j.state = "idle"
 		
-		if "locke" in options[index] and options[index].locked:
-			j.icon = load("uid://0v2cxshetbif")
-		
 		index += 1
 	
-	if "locked" in song_file and !song_file.locked: 
-		tween.tween_property($Audio/Music, "volume_db", 0.0, 1)
-	
+	tween.tween_property($Audio/Music, "volume_db", 0.0, 1)
 	var grade = SaveManager.get_grade(song_file, difficulty)
 	if grade == -1: grade = 0
 	tween.tween_method(
@@ -192,10 +184,6 @@ func select(i: int, chart: bool = false):
 		if scene == "" or !ResourceLoader.exists(scene):
 			SoundManager.cancel.play()
 			printerr("Could not load scene (\"%s\")" % scene)
-			return
-		
-		# Lock Check
-		if "locked" in song_file and song_file.locked:
 			return
 		
 		can_click = false
@@ -226,7 +214,7 @@ func play_song(song: Song, difficulty: String):
 	if not song.difficulties[difficulty].scene.is_empty():
 		scene = song.difficulties[difficulty].scene
 	
-	GameManager.load_songs([song], difficulty)
+	GameManager.load_song(song, difficulty)
 	Global.change_scene_to(scene, "fade")
 
 
@@ -240,7 +228,7 @@ func chart_song(song: Song, difficulty: String):
 
 @warning_ignore("unused_parameter")
 func _on_conductor_new_beat(current_beat, measure_relative):
-	if SettingsManager.data.ui_bops:
+	if SettingsManager.get_value(SettingsManager.SEC_PREFERENCES, "ui_bops"):
 		NoahTools.bop_tween($Camera2D, "zoom", Vector2(1, 1), Vector2(1.005, 1.005), 0.2, Tween.TRANS_CUBIC)
 
 

@@ -24,7 +24,7 @@ func _ready() -> void:
 	super()
 	update_timer = update_rate
 	
-	Signals.play_new_event.connect(on_event)
+	Signals.new_event.connect(on_event)
 
 func on_event(time, event_name, event_parameters):
 	match event_name:

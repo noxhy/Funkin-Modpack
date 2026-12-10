@@ -16,17 +16,11 @@ func _ready() -> void:
 	Global.set_window_title("Story Mode Menu")
 	
 	# Initalization
-	var object_amount: int = 0
-	
 	for i in weeks:
 		var week_icon_instance = WEEK_ICON_NODE.instantiate()
-		
 		week_icon_instance.position = Vector2(1280 / 2, 1000)
-		
 		$"UI/Week UI/SubViewport".add_child(week_icon_instance)
 		week_icon_instance.play(i.week_animation)
-		
-		object_amount += 1
 		option_nodes.append(week_icon_instance)
 	
 	for node in get_tree().get_nodes_in_group(&"bop"):
@@ -38,7 +32,7 @@ func _ready() -> void:
 		SoundManager.music.play()
 	
 	$Conductor.stream_player = SoundManager.music
-	$Conductor.time_changes[0.0] = Vector3(SoundManager.music.stream.get_bpm(), 4, 4)
+	$Conductor.time_changes[0.0].x = SoundManager.music.stream.get_bpm()
 
 
 # Input Manager
@@ -85,12 +79,12 @@ func update_week(i: int):
 	var node = get_node(weeks[i].node_path)
 	update_difficulty(selected_difficulty)
 	node.visible = true
-	NoahTools.bop_tween(node, ^"scale", node.scale, node.scale * Vector2(1.05, 1.05), 0.2, Tween.TRANS_SINE)
+	NoahTools.bop_tween(node, "scale", node.scale, node.scale * Vector2(1.05, 1.05), 0.2, Tween.TRANS_SINE)
 	
 	var display_list:String = ''
 	for song in weeks[i].song_list:
-		if song.dont_display_until_played and !SaveManager.has_week_stats(weeks[i]): display_list += ''
-		else: display_list += song.title + "\n"
+		#if song.dont_display_until_played and !SaveManager.has_week_stats(weeks[i]): display_list += ''
+		display_list += song.title + "\n"
 	
 	$"UI/Week UI/SubViewport/Song List Label".text = display_list
 	$"UI/Week Name".text = weeks[i].week_name
@@ -143,8 +137,8 @@ func select_option(i: int):
 
 func _on_conductor_new_beat(current_beat, measure_relative):
 	if can_click:
-		if SettingsManager.data.ui_bops:
-			NoahTools.bop_tween($Camera2D, ^"zoom", Vector2(1, 1), Vector2(1.005, 1.005), 0.2, Tween.TRANS_CUBIC)
+		if SettingsManager.get_value(SettingsManager.SEC_PREFERENCES, "ui_bops"):
+			NoahTools.bop_tween($Camera2D, "zoom", Vector2(1, 1), Vector2(1.005, 1.005), 0.2, Tween.TRANS_CUBIC)
 
 
 func update_week_score(score: int):

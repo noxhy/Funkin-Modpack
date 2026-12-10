@@ -307,7 +307,7 @@ _data = {
 script = ExtResource("1_b8t6h")
 intro_done = false
 
-[node name="Conductor" type="Node" parent="." unique_id=956853753]
+[node name="Conductor" type="Node" parent="." unique_id=546141369]
 script = ExtResource("2_1h8sn")
 metadata/_custom_type_script = "uid://b1blhjns06ilt"
 

@@ -1,7 +1,7 @@
 {
 	"name": "Friday Night Funkin'",
 	"credits": "FunkinCrew",
-	"version": "1.2.0",
-	"supported_versions": ["3.4.2"],
+	"version": "1.2.1",
+	"supported_versions": ["3.5"],
 	"description": "Botched version of Friday Night Funkin' as an example."
 }

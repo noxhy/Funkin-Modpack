@@ -49,7 +49,7 @@ func _ready() -> void:
 		SoundManager.music.play()
 	
 	$Conductor.stream_player = SoundManager.music
-	$Conductor.time_changes[0.0] = Vector3(SoundManager.music.stream.get_bpm(), 4, 4)
+	$Conductor.time_changes[0.0].x = SoundManager.music.stream.get_bpm()
 
 
 # Input Manager
@@ -125,6 +125,6 @@ func select(i: int):
 
 func _on_conductor_new_beat(current_beat, measure_relative):
 	if can_press:
-		if SettingsManager.data.ui_bops:
+		if SettingsManager.get_value(SettingsManager.SEC_PREFERENCES, "ui_bops"):
 			NoahTools.bop_tween($Camera2D, "zoom", Vector2(1, 1), Vector2(1.005, 1.005), 0.2, Tween.TRANS_CUBIC)
 			NoahTools.bop_tween(%Background, "scale", Vector2(1.1, 1.1), Vector2(1.105, 1.105), 0.2, Tween.TRANS_CUBIC)

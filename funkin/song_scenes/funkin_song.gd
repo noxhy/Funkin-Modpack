@@ -9,7 +9,7 @@ var particle_material: ParticleProcessMaterial = load("uid://bpe5oamr6s010")
 func _ready() -> void:
 	super()
 	current_death_scene = death_scene.instantiate()
-	Signals.connect(&"play_song_finished", self.finished)
+	Signals.connect(&"song_finished", self.finished)
 
 func _process(delta: float) -> void:
 	super(delta)

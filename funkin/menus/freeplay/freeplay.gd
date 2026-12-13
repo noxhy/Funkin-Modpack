@@ -133,7 +133,7 @@ func update(i: int):
 	if options.size() == 0:
 		return
 	
-	var song_file: Song = options[instances[i].index]
+	var song_file: SongMetadata = options[instances[i].index]
 	
 	SoundManager.scroll.play()
 	$Audio/Music.stream = load(song_file.instrumental)
@@ -209,7 +209,7 @@ func select(i: int, chart: bool = false):
 
 @warning_ignore("shadowed_variable")
 # Doesn't actually play the audio, just sends you to the scene
-func play_song(song: Song, difficulty: String):
+func play_song(song: SongMetadata, difficulty: String):
 	var scene = song.scene
 	if not song.difficulties[difficulty].scene.is_empty():
 		scene = song.difficulties[difficulty].scene
@@ -220,7 +220,7 @@ func play_song(song: Song, difficulty: String):
 
 @warning_ignore("shadowed_variable")
 # Doesn't actually play the audio, just sends you to the scene
-func chart_song(song: Song, difficulty: String):
+func chart_song(song: SongMetadata, difficulty: String):
 	EditorResources.song = song
 	EditorResources.difficulty = difficulty
 	Global.change_scene_to(Constants.CHART_EDITOR_SCENE, "fade")

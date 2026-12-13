@@ -1,4 +1,4 @@
-extends Song
+extends SongMetadata
 class_name FunkySong
 
 @export_file('*.res', '*.tres') var icons: String

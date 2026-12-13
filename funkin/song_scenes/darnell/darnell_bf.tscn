@@ -35,10 +35,9 @@ shader_parameter/brightness = -20.0
 [node name="Darnell Bf Mix" type="Node2D" unique_id=161033940]
 script = ExtResource("1_pgqlt")
 
-[node name="PlayState" type="Node" parent="." unique_id=2053881694 node_paths=PackedStringArray("host")]
+[node name="PlayState" type="Node" parent="." unique_id=2053881694 groups=["playstate"]]
 process_mode = 1
 script = ExtResource("2_nslrt")
-host = NodePath("..")
 ui_skin = ExtResource("4_amk0d")
 next_scene = "uid://cmwlnqqj5h0xy"
 metadata/_custom_type_script = "uid://cmgmd88pfh7dd"
@@ -57,48 +56,57 @@ metadata/_custom_type_script = "uid://b4lmffueni5k"
 
 [node name="Stage" parent="." unique_id=26692958 instance=ExtResource("5_emhdn")]
 unique_name_in_owner = true
+scale = Vector2(0.9, 0.9)
 
-[node name="Metronome" parent="." unique_id=438983314 instance=ExtResource("9_hxfci")]
+[node name="Metronome" parent="Stage" unique_id=438983314 instance=ExtResource("9_hxfci")]
 unique_name_in_owner = true
 z_index = 7
 material = SubResource("ShaderMaterial_040ww")
-position = Vector2(80, 176)
+position = Vector2(80, 175.82188)
+scale = Vector2(1, 0.998988)
 
-[node name="Player" parent="." unique_id=2141331700 groups=["player"] instance=ExtResource("6_hnjl3")]
+[node name="Player" parent="Stage" unique_id=2141331700 groups=["player"] instance=ExtResource("6_hnjl3")]
 unique_name_in_owner = true
 z_index = 7
 material = SubResource("ShaderMaterial_kuluq")
-position = Vector2(640, 288)
+position = Vector2(640, 287.70853)
+scale = Vector2(1, 0.998988)
 
-[node name="Enemy" parent="." unique_id=2002798793 groups=["enemy"] instance=ExtResource("8_h2v7o")]
+[node name="Enemy" parent="Stage" unique_id=2002798793 groups=["enemy"] instance=ExtResource("8_h2v7o")]
 unique_name_in_owner = true
 z_index = 7
 material = SubResource("ShaderMaterial_kw6yb")
-position = Vector2(-528, 240)
+position = Vector2(-528, 239.75711)
+scale = Vector2(1, 0.998988)
 
-[node name="Position 1" type="Marker2D" parent="." unique_id=534049002 groups=["camera_positions"]]
+[node name="Position 1" type="Marker2D" parent="Stage" unique_id=534049002 groups=["camera_positions"]]
 unique_name_in_owner = true
-position = Vector2(320, -40)
+position = Vector2(320, -39.95952)
+scale = Vector2(1, 0.998988)
 gizmo_extents = 18.3
 
-[node name="Position 2" type="Marker2D" parent="." unique_id=2059207774 groups=["camera_positions"]]
+[node name="Position 2" type="Marker2D" parent="Stage" unique_id=2059207774 groups=["camera_positions"]]
 unique_name_in_owner = true
-position = Vector2(0, -64)
+position = Vector2(0, -63.93523)
+scale = Vector2(1, 0.998988)
 gizmo_extents = 26.5
 
-[node name="Position 3" type="Marker2D" parent="." unique_id=900071464 groups=["camera_positions"]]
+[node name="Position 3" type="Marker2D" parent="Stage" unique_id=900071464 groups=["camera_positions"]]
 unique_name_in_owner = true
-position = Vector2(192, -76)
+position = Vector2(142.22223, -97.77777)
+scale = Vector2(1, 0.998988)
 gizmo_extents = 26.5
 
-[node name="Rating Marker" type="Marker2D" parent="." unique_id=948302342]
+[node name="Rating Marker" type="Marker2D" parent="Stage" unique_id=948302342]
 unique_name_in_owner = true
-position = Vector2(384, -168)
+position = Vector2(384, -167.82999)
+scale = Vector2(1, 0.998988)
 gizmo_extents = 30.0
 
-[node name="Combo Marker" type="Marker2D" parent="." unique_id=1519120555]
+[node name="Combo Marker" type="Marker2D" parent="Stage" unique_id=1519120555]
 unique_name_in_owner = true
-position = Vector2(512, -120)
+position = Vector2(512, -119.878555)
+scale = Vector2(1, 0.998988)
 gizmo_extents = 40.0
 
 [node name="UI" parent="." unique_id=359206 instance=ExtResource("10_d87sq")]

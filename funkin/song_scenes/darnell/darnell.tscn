@@ -13,10 +13,9 @@
 [node name="Darnell" type="Node2D" unique_id=1675426916]
 script = ExtResource("1_6bcsl")
 
-[node name="PlayState" type="Node" parent="." unique_id=935202214 node_paths=PackedStringArray("host")]
+[node name="PlayState" type="Node" parent="." unique_id=935202214 groups=["playstate"]]
 process_mode = 1
 script = ExtResource("2_6bcsl")
-host = NodePath("..")
 ui_skin = ExtResource("5_gia47")
 next_scene = "uid://cmwlnqqj5h0xy"
 metadata/_custom_type_script = "uid://cmgmd88pfh7dd"
@@ -29,41 +28,42 @@ position_smoothing_speed = 3.0
 
 [node name="Stage" parent="." unique_id=733837376 instance=ExtResource("7_xhwu8")]
 unique_name_in_owner = true
+scale = Vector2(0.9, 0.9)
 
-[node name="Position 1" type="Marker2D" parent="." unique_id=126733488 groups=["camera_positions"]]
+[node name="Position 1" type="Marker2D" parent="Stage" unique_id=126733488 groups=["camera_positions"]]
 unique_name_in_owner = true
 position = Vector2(960, 320)
 gizmo_extents = 18.3
 
-[node name="Position 2" type="Marker2D" parent="." unique_id=1812413772 groups=["camera_positions"]]
+[node name="Position 2" type="Marker2D" parent="Stage" unique_id=1812413772 groups=["camera_positions"]]
 unique_name_in_owner = true
 position = Vector2(640, 296)
 gizmo_extents = 26.5
 
-[node name="Position 3" type="Marker2D" parent="." unique_id=890311916 groups=["camera_positions"]]
+[node name="Position 3" type="Marker2D" parent="Stage" unique_id=890311916 groups=["camera_positions"]]
 unique_name_in_owner = true
-position = Vector2(832, 284)
+position = Vector2(782.2222, 278.8889)
 gizmo_extents = 26.5
 
-[node name="Rating Marker" type="Marker2D" parent="." unique_id=572996852]
+[node name="Rating Marker" type="Marker2D" parent="Stage" unique_id=572996852]
 unique_name_in_owner = true
 position = Vector2(1024, 192)
 gizmo_extents = 30.0
 
-[node name="Combo Marker" type="Marker2D" parent="." unique_id=807628402]
+[node name="Combo Marker" type="Marker2D" parent="Stage" unique_id=807628402]
 unique_name_in_owner = true
 position = Vector2(1152, 240)
 gizmo_extents = 40.0
 
-[node name="Player" parent="." unique_id=1267906772 groups=["player"] instance=ExtResource("9_vixx2")]
+[node name="Player" parent="Stage" unique_id=1267906772 groups=["player"] instance=ExtResource("9_vixx2")]
 unique_name_in_owner = true
 position = Vector2(1280, 648)
 
-[node name="Enemy" parent="." unique_id=1117757074 groups=["enemy"] instance=ExtResource("10_1osac")]
+[node name="Enemy" parent="Stage" unique_id=1117757074 groups=["enemy"] instance=ExtResource("10_1osac")]
 unique_name_in_owner = true
 position = Vector2(112, 600)
 
-[node name="Metronome" parent="." unique_id=1563362403 instance=ExtResource("11_6d88t")]
+[node name="Metronome" parent="Stage" unique_id=1563362403 instance=ExtResource("11_6d88t")]
 unique_name_in_owner = true
 z_index = -2
 position = Vector2(720, 539)

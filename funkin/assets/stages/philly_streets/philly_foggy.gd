@@ -4,6 +4,8 @@ var CAR_PRELOAD = load("uid://ceow5qkjab7tv")
 var red_light: bool = true
 var car_list: Array[Node2D] = []
 
+@onready var falling_rain: ColorRect = $ColorRect
+
 func _ready() -> void:
 	Signals.conductor_beat_hit.connect(_on_conductor_new_beat)
 	
@@ -19,6 +21,9 @@ func _process(delta) -> void:
 			continue
 		
 		index += 1
+	
+	falling_rain.material.set_shader_parameter(&"cam_pos", get_viewport().get_camera_2d().global_position)
+	falling_rain.material.set_shader_parameter(&"cam_zoom", 1 / get_viewport().get_camera_2d().zoom.x)
 
 
 func _on_conductor_new_beat(current_beat, measure_relative):

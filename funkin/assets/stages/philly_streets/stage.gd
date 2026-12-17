@@ -20,6 +20,9 @@ func _process(delta) -> void:
 			continue
 		
 		index += 1
+	
+	falling_rain.material.set_shader_parameter(&"cam_pos", get_viewport().get_camera_2d().global_position)
+	falling_rain.material.set_shader_parameter(&"cam_zoom", get_viewport().get_camera_2d().zoom.x)
 
 
 func _on_conductor_new_beat(current_beat, measure_relative):

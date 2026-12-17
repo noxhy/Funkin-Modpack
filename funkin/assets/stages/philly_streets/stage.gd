@@ -4,13 +4,14 @@ var CAR_PRELOAD = load("uid://cpci1337c6gt3")
 var red_light: bool = true
 var car_list: Array[Node2D] = []
 
+@onready var falling_rain: ColorRect = $ColorRect
+
 func _ready() -> void:
 	Signals.conductor_beat_hit.connect(_on_conductor_new_beat)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta) -> void:
 	var index = 0
-	
 	# This is janky don't do this
 	for car in car_list:
 		if car == null:

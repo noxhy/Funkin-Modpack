@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://q0a40tn5u1c8"]
 
 [ext_resource type="Script" uid="uid://bf0yovnh0ds6q" path="res://Funkin-Modpack/funkin/assets/stages/philly_streets/philly_foggy.gd" id="1_bid2y"]
+[ext_resource type="Shader" uid="uid://cn1tl4764rmon" path="res://Funkin-Modpack/funkin/assets/shaders/raindrops.gdshader" id="2_5fstn"]
+[ext_resource type="Shader" uid="uid://dw0lfwemfmrel" path="res://Funkin-Modpack/funkin/assets/shaders/rain.gdshader" id="3_q8mrb"]
 [ext_resource type="SpriteFrames" uid="uid://ctmm7ghyh3fc5" path="res://Funkin-Modpack/funkin/assets/stages/philly_fog/paper.res" id="4_qjvst"]
 [ext_resource type="Texture2D" uid="uid://c2wb3d8olk51s" path="res://Funkin-Modpack/funkin/assets/stages/philly_fog/mistMid.png" id="5_2aa8y"]
 [ext_resource type="Texture2D" uid="uid://ypujlj07sg6a" path="res://Funkin-Modpack/funkin/assets/stages/philly_fog/phillyForeground.png" id="5_snyiq"]
@@ -16,12 +18,50 @@
 [ext_resource type="Texture2D" uid="uid://d3cteyy3nnyvj" path="res://Funkin-Modpack/funkin/assets/stages/philly_fog/phillySkyline.png" id="14_m631u"]
 [ext_resource type="Texture2D" uid="uid://i5dojrnbbaql" path="res://Funkin-Modpack/funkin/assets/stages/philly_fog/phillySkybox.png" id="16_wyc0k"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nicuw"]
+shader = ExtResource("2_5fstn")
+shader_parameter/frequency = 2.6
+shader_parameter/size = 0.015
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2tini"]
+shader = ExtResource("3_q8mrb")
+shader_parameter/uScale = 3.6
+shader_parameter/uIntensity = 0.03
+shader_parameter/uTime = 0.0
+shader_parameter/uRainColor = Vector3(0.4, 0.502, 0.8)
+shader_parameter/cam_pos = Vector2(0, 0)
+shader_parameter/cam_zoom = 1.0
+shader_parameter/screen_size = Vector2(1280, 720)
+shader_parameter/sprite_mode = false
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_31vgc"]
 blend_mode = 1
 
 [node name="Stage" type="Node2D" unique_id=801070622]
 scale = Vector2(1, 1.001013)
 script = ExtResource("1_bid2y")
+
+[node name="Rain Drops" type="CanvasLayer" parent="." unique_id=1911721406]
+layer = 4
+offset = Vector2(640, 360)
+transform = Transform2D(1, 0, 0, 1, 640, 360)
+
+[node name="ColorRect" type="ColorRect" parent="Rain Drops" unique_id=266549359]
+material = SubResource("ShaderMaterial_nicuw")
+offset_left = -1280.0
+offset_top = -728.0
+offset_right = 1288.0
+offset_bottom = 632.0
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2025352087]
+z_index = 10
+material = SubResource("ShaderMaterial_2tini")
+offset_left = -640.0
+offset_top = -375.99997
+offset_right = 1928.0
+offset_bottom = 984.0
+color = Color(1, 1, 1, 0)
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1447912748]
 scale = Vector2(1, 0.998988)

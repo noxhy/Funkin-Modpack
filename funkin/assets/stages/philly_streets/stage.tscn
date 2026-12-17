@@ -22,32 +22,16 @@ shader = ExtResource("2_0df5w")
 shader_parameter/frequency = 2.6
 shader_parameter/size = 0.015
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_gopr5"]
-seed = 10
-frequency = 0.0017
-fractal_type = 2
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ovujy"]
-noise = SubResource("FastNoiseLite_gopr5")
-seamless = true
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5os6c"]
 shader = ExtResource("2_xd4wj")
-shader_parameter/rain_amount = 50.0
-shader_parameter/near_rain_length = 0.406
-shader_parameter/far_rain_length = 0.01
-shader_parameter/near_rain_width = 0.04
-shader_parameter/far_rain_width = 0.01
-shader_parameter/near_rain_transparency = 1.0
-shader_parameter/far_rain_transparency = 0.5
-shader_parameter/rain_color = Color(0, 0.34375, 1, 1)
-shader_parameter/base_rain_speed = 3.804
-shader_parameter/additional_rain_speed = 0.292
-shader_parameter/slant = -0.075
-shader_parameter/noise = SubResource("NoiseTexture2D_ovujy")
-shader_parameter/speed = 0.11
-shader_parameter/strength = 0.1
-shader_parameter/warp_sensitivity = 0.257
+shader_parameter/uScale = 3.6
+shader_parameter/uIntensity = 0.03
+shader_parameter/uTime = 0.0
+shader_parameter/uRainColor = Vector3(0.4, 0.502, 0.8)
+shader_parameter/cam_pos = Vector2(0, 0)
+shader_parameter/cam_zoom = 1.0
+shader_parameter/screen_size = Vector2(1280, 720)
+shader_parameter/sprite_mode = false
 
 [node name="Stage" type="Node2D" unique_id=283171423]
 script = ExtResource("1_osrb8")

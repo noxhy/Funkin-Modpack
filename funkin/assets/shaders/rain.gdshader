@@ -1,52 +1,74 @@
-// Rain and Snow shader by Brian Smith (steampunkdemon.itch.io)
-// MIT licence
-
 shader_type canvas_item;
 
-uniform float rain_amount = 200.0;
-uniform float near_rain_length : hint_range(0.01, 1.0) = 0.2;
-uniform float far_rain_length : hint_range(0.01, 1.0) = 0.1;
-uniform float near_rain_width : hint_range(0.01, 1.0) = 1.0;
-uniform float far_rain_width : hint_range(0.01, 1.0) = 0.5;
-uniform float near_rain_transparency : hint_range(0.1, 1.0) = 1.0;
-uniform float far_rain_transparency : hint_range(0.1, 1.0) = 0.5;
-// Replace the below reference to source_color with hint_color if you are using a version of Godot before 4.
-uniform vec4 rain_color : source_color = vec4(0.8, 0.8, 0.8, 1.0);
-uniform float base_rain_speed : hint_range(0.1, 5.0) = 0.5;
-uniform float additional_rain_speed : hint_range(0.1, 1.0) = 0.5;
-uniform float slant : hint_range(-1.0, 1.0) = 0.2;
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
+uniform float uScale = 3.6;
+uniform float uIntensity = 0.0;
+uniform float uTime = 0.0;
+uniform vec3 uRainColor = vec3(0.4, 0.502, 0.8);
 
-uniform sampler2D SCREEN_TEXTURE: hint_screen_texture, filter_linear_mipmap;
+uniform vec2 cam_pos;
+uniform float cam_zoom = 1.0;
+uniform vec2 screen_size = vec2(1280.0, 720.0);
 
-uniform sampler2D noise: repeat_enable, filter_nearest;
-uniform float speed : hint_range(0.01, 1.0, 0.01) = 0.1;
-uniform float strength : hint_range(0.005, 0.5) = 0.1;
-uniform float warp_sensitivity : hint_range(0.0, 1.0) = 0.5;
+uniform bool sprite_mode = false;
+
+float rand(vec2 a) {
+	return fract(sin(dot(mod(a, vec2(1000.0)).xy, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+float ease(float t) {
+	return t * t * (3.0 - 2.0 * t);
+}
+
+float rainDist(vec2 p, float scale, float intensity) {
+	// scale everything
+	p *= 0.1;
+	// sheer
+	p.x += p.y * 0.1;
+	// scroll
+	p.y -= TIME * 500.0 / scale;
+	// expand Y
+	p.y *= 0.03;
+	float ix = floor(p.x);
+	// shift Y
+	p.y += mod(ix, 2.0) * 0.5 + (rand(vec2(ix)) - 0.5) * 0.3;
+	float iy = floor(p.y);
+	vec2 index = vec2(ix, iy);
+	// mod
+	p -= index;
+	// shift X
+	p.x += (rand(index.yx) * 2.0 - 1.0) * 0.35;
+	// distance
+	vec2 a = abs(p - 0.5);
+	float res = max(a.x * 0.8, a.y * 0.5) - 0.1;
+	// decimate
+	bool empty = rand(index) < mix(1.0, 0.1, intensity);
+	return empty ? 1.0 : res;
+}
+
 
 void fragment() {
-// To control the rainfall from your program comment out the below line and add a new uniform above as:
-// uniform float time = 10000.0;
-// Then update the time uniform from your _physics_process function by adding delta. You can then pause the rainfall by not changing the time uniform.
-	float time = 10000.0 + TIME;
-	float noise_value = texture(noise,UV + TIME * speed).r;
-
-// Uncomment the following line if you are applying the shader to a TextureRect and using a version of Godot before 4.
-//	COLOR = texture(TEXTURE,UV);
-
-	vec2 uv = vec2(0.0);
-	float remainder = mod(UV.x - UV.y * slant, 1.0 / rain_amount);
-	uv.x = (UV.x - UV.y * slant) - remainder;
-	float rn = fract(sin(uv.x * rain_amount));
-	uv.y = fract((UV.y + rn));
-
-	float mix_amount = smoothstep(1.0 - (far_rain_length + (near_rain_length - far_rain_length) * rn), 1.0, fract(uv.y - time * (base_rain_speed + additional_rain_speed * rn))) * (far_rain_transparency + (near_rain_transparency - far_rain_transparency) * rn) * step(remainder * rain_amount, far_rain_width + (near_rain_width - far_rain_width) * rn);
-
-// Blurred trail. Works well for rain:
-	COLOR = mix(COLOR, rain_color, mix_amount);
-
-// No trail. Works well for snow:
-	// COLOR = mix(COLOR, rain_color, step(1.0 - (far_rain_length + (near_rain_length - far_rain_length) * rn), fract(uv.y - time * (base_rain_speed + additional_rain_speed * rn))) * (far_rain_transparency + (near_rain_transparency - far_rain_transparency) * rn) * step(remainder * rain_amount, far_rain_width + (near_rain_width - far_rain_width) * rn));
-
-	if (mix_amount >= warp_sensitivity)
-		COLOR = mix(COLOR, texture(SCREEN_TEXTURE, SCREEN_UV - (strength / 2.0) + vec2(noise_value) * strength), step(1.0 - (far_rain_length + (near_rain_length - far_rain_length) * rn), fract(uv.y - time * (base_rain_speed + additional_rain_speed * rn))) * (far_rain_transparency + (near_rain_transparency - far_rain_transparency) * rn) * step(remainder * rain_amount, far_rain_width + (near_rain_width - far_rain_width) * rn));
+	vec2 wpos = cam_pos + SCREEN_UV * screen_size / cam_zoom;
+	vec3 add = vec3(0.0);
+	float rainSum = 0.0;
+	float scales[4] = float[](1.0, 1.8, 2.6, 4.8);
+	for (int i = 0; i < 4; i++) {
+		float scale = scales[i];
+		float r = rainDist(wpos * scale / uScale + 500.0 * float(i), scale, uIntensity);
+		if (r < 0.0) {
+			float v = (1.0 - exp(r * 5.0)) / scale * 2.0;
+			wpos.x += v * 10.0 * uScale;
+			wpos.y -= v * 2.0 * uScale;
+			add += vec3(0.1, 0.15, 0.2) * v;
+			rainSum += (1.0 - rainSum) * 0.75;
+		}
+	}
+	if (sprite_mode) {
+		vec4 own = texture(TEXTURE, UV + (wpos - cam_pos - SCREEN_UV * screen_size / cam_zoom) * TEXTURE_PIXEL_SIZE);
+		COLOR = vec4(mix(own.rgb + add, uRainColor, 0.1 * rainSum), own.a);
+	} else {
+		vec2 uv = (wpos - cam_pos) * cam_zoom / screen_size;
+		vec3 color = textureLod(screen_tex, uv, 0.0).rgb + add;
+		COLOR = vec4(mix(color, uRainColor, 0.1 * rainSum), 1.0);
+	}
 }

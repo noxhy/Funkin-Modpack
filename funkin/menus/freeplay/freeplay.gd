@@ -76,7 +76,7 @@ func _process(_delta):
 			can_click = false
 			SoundManager.cancel.play()
 			Global.change_scene_to("uid://rc52vcn2m7ob")
-		elif Input.is_action_just_pressed(&"character_select"):
+		elif Input.is_key_pressed(KEY_TAB):
 			can_click = false
 			dj.play("character_select")
 			dj.animated_symbol.loop = false
